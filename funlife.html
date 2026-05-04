@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>受講生の声 | FUN LIFE!! money school</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-deep: #003875;
+      --green-mid: #0061a7;
+      --green: #1B7AC4;
+      --green-light: #E8F3FF;
+      --gold: #fa6666;
+      --gold-light: #FFF0F0;
+      --cream: #F7FAFF;
+      --white: #FFFFFF;
+      --text: #1A1A1A;
+      --text-mid: #555555;
+      --text-light: #999999;
+      --border: #E5EDF5;
+      --before-bg: #FFF4F4;
+      --before-color: #fa6666;
+      --after-bg: #EEF6FF;
+      --after-color: #0061a7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(150deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--green) 100%);
+      padding: 48px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 220px; height: 220px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -30px;
+      width: 180px; height: 180px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .hero-school {
+      display: inline-block;
+      border: 1.5px solid rgba(255, 200, 200, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFCECE;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      font-size: 34px;
+      display: block;
+      color: #fff;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      margin-top: 10px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== RESULTS BANNER ===== */
+    .results-banner {
+      background: var(--gold-light);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .results-banner p {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A6A20;
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+    }
+
+    .results-banner strong {
+      font-size: 15px;
+      color: #6A4E10;
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      display: flex;
+      justify-content: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 18px 8px;
+      max-width: 140px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--green-mid);
+      line-height: 1;
+    }
+
+    .stat-num span { font-size: 13px; font-weight: 500; }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 14px 60px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 16px rgba(27,67,50,0.08);
+      border: 1px solid #E8F0EC;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.08em;
+    }
+
+    .card-result-badge {
+      background: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    /* BEFORE/AFTER */
+    .ba-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 520px) {
+      .ba-wrap { grid-template-columns: 1fr 1fr; }
+    }
+
+    .ba-block {
+      padding: 14px 16px;
+    }
+
+    .ba-block.before {
+      background: var(--before-bg);
+      border-right: 1px solid var(--border);
+    }
+
+    .ba-block.after {
+      background: var(--after-bg);
+    }
+
+    .ba-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .before .ba-label { color: var(--before-color); }
+    .after .ba-label  { color: var(--after-color); }
+
+    .ba-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-mid);
+    }
+
+    /* NUMBERS */
+    .numbers-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--green-light);
+      border-bottom: 1px solid #C8E6D0;
+    }
+
+    .number-chip {
+      background: var(--white);
+      border: 1.5px solid var(--green);
+      color: var(--green-mid);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* VOICE */
+    .voice-wrap {
+      padding: 16px 18px 14px;
+    }
+
+    .voice-quote {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .voice-quote::before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      font-size: 32px;
+      color: var(--green-light);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* ===== FILTER ===== */
+    .filter-wrap {
+      padding: 16px 16px 4px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .filter-wrap::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1.5px solid #A8C8E8;
+      background: var(--white);
+      color: var(--green-mid);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--green-mid);
+      border-color: var(--green-mid);
+      color: #fff;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      font-size: 12px;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    footer strong { color: var(--green-mid); }
+
+    .ba-block.before { border-right: none; border-bottom: 1px solid var(--border); }
+
+    @media (min-width: 520px) {
+      .ba-block.before { border-right: 1px solid var(--border); border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-school">✨ FUN LIFE!! money school</div>
+  <h1>受講生の<em>リアルな声</em></h1>
+  <p class="hero-sub">
+    6ヶ月間のスクールを受講した方々のビフォーアフターです 🌱
+  </p>
+</div>
+
+<!-- RESULTS BANNER -->
+<div class="results-banner">
+  <p>
+    <strong>保険料の削減・NISAの増額など</strong><br>
+    受講生全員が「受講料以上の価値があった」と回答 ❤️
+  </p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">6<span>ヶ月</span></div>
+    <div class="stat-label">サポート期間</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">満足・大満足</div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-wrap">
+  <button class="filter-btn active" data-tag="all">すべて</button>
+  <button class="filter-btn" data-tag="kakei">🏦 家計整理</button>
+  <button class="filter-btn" data-tag="nisa">💹 NISA</button>
+  <button class="filter-btn" data-tag="hoken">🛡️ 保険</button>
+</div>
+
+<!-- CARDS -->
+<main>
+  <p class="section-label">✨ 受講生の声（一部抜粋）</p>
+
+  <!-- 1 -->
+  <div class="card" data-cat="hoken kakei" style="animation-delay:0s">
+    <div class="card-header">
+      <span class="card-label">VOICE 01</span>
+      <span class="card-result-badge">保険 生涯1,000万円削減</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">貯金ができていない、お金を使いすぎてしまう。結婚を機にどう整えたらいいのか分からなかった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">副業をお小遣い増加目的に切り替え、一歩を踏み出すことができた。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 ネットバンク活用で管理が楽に</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">「受講料以上の価値があった」と断言できます。最初からプロに頼むのが最短ルートだと実感しました。段階ごとの個別面談が特によかったです。</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card" data-cat="nisa hoken kakei" style="animation-delay:0.05s">
+    <div class="card-header">
+      <span class="card-label">VOICE 02</span>
+      <span class="card-result-badge">400万 → 30年後1,720万円に</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">NISAの仕組みが理解できず、住宅ローン返済が始まり将来の資金が不安だった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">お金の管理が楽しくなり、計画的な貯蓄が可能に。夫婦で気兼ねなく相談できる体制に。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">📉 保険 月2万 → 月6,000円</span>
+      <span class="number-chip">📈 400万 → 30年後1,720万円</span>
+      <span class="number-chip">🏦 夫婦で家計管理の仕組み構築</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">講座を受講したことで人生が変わったと実感しています。わかりやすいワークブックのおかげで夫婦一緒に学べました。受講料以上の価値がありました。</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card" data-cat="hoken kakei" style="animation-delay:0.1s">
+    <div class="card-header">
+      <span class="card-label">VOICE 03</span>
+      <span class="card-result-badge">家計が見える化 ＋ 保険削減</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">家計簿が続かず挫折。支出の上限と貯蓄目標が不明確なまま過ごしていた。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">「お金はコントロールできるもの」と認識が変わり、現実と向き合えるように。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 家計が見える化</span>
+      <span class="number-chip">📉 保険 年3万円削減</span>
+      <span class="number-chip">📈 削減額をNISAへ振替</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">家計が見える化されて、漠然とした不安がなくなりました。インスタライブ動画は気軽に学べてとても効果的でした。結果に大満足です。</p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card" data-cat="kakei" style="animation-delay:0.15s">
+    <div class="card-header">
+      <span class="card-label">VOICE 04</span>
+      <span class="card-result-badge">収支が見える化 → 「大丈夫」に</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">貯蓄はしているが不安が払拭できず、自分のやり方が正しいのか確信が持てなかった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">収支が見える化され、貯蓄の余裕が明確に。「大丈夫」という思考へ転換できた。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 収支の見える化を達成</span>
+      <span class="number-chip">🏦 自動送金の仕組みを構築</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">SBIの自動送金や手数料無料の仕組みを習得できて、お金の管理がぐっと楽になりました。価格も適正だと感じています。大好きです！</p>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card" data-cat="nisa kakei" style="animation-delay:0.2s">
+    <div class="card-header">
+      <span class="card-label">VOICE 05</span>
+      <span class="card-result-badge">NISA 月1万 → 月30万円に</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">どんぶり勘定で、お金の流れが全く把握できていなかった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">「整えればいける」という認識に変わった。お金の見える化を達成。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 お金の見える化達成</span>
+      <span class="number-chip">📈 NISA 月1万 → 月30万円</span>
+      <span class="number-chip">✅ iDeCo 開始</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">本当にありがとうございました。受講前は「整えるなんて無理」と思っていましたが、仕組みを作れば自然とお金が貯まると実感できました。</p>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card" data-cat="hoken nisa kakei" style="animation-delay:0.25s">
+    <div class="card-header">
+      <span class="card-label">VOICE 06</span>
+      <span class="card-result-badge">保険 年18万円削減</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">一馬力で家計に貢献できず不安。何が問題なのかも分からない状態だった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">「お金は人生を豊かにするもの」という認識になり、不安が大幅に減った。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 目的別口座を構築</span>
+      <span class="number-chip">📉 保険 年18万円削減</span>
+      <span class="number-chip">📈 NISA 月1万 → 月5万円</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">目的別口座・管理アプリ・保険見直しと、やることが明確になりました。自己投資として最高の決断でした。受講料は適正だと思います。</p>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card" data-cat="hoken nisa kakei" style="animation-delay:0.3s">
+    <div class="card-header">
+      <span class="card-label">VOICE 07</span>
+      <span class="card-result-badge">家計の流れが整理された</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">家計管理は独力でやっていたが、家族でお金の話題を避ける傾向があった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">不安が安心に変わり、予算内での支出が楽しみになった。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 家計の資金の流れを整理</span>
+      <span class="number-chip">📈 NISA 月1万 → 月4万円</span>
+      <span class="number-chip">📉 車保険 月5万 → 月2万円</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">無料の講座と比較した上で受講を決めましたが、「今が受講のとき」という確信がありました。家計の資金の流れが整理され、安心できています。受講料以上の価値を実感しています。</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card" data-cat="hoken nisa kakei" style="animation-delay:0.35s">
+    <div class="card-header">
+      <span class="card-label">VOICE 08</span>
+      <span class="card-result-badge">家計すっきり ＋ 保険月4万削減</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">共働きだが支出管理が曖昧。NISAの仕組みも保険の知識もなかった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">知識が身につき、自分でも調べられるようになった。家計もすっきり。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 家計がすっきり整理</span>
+      <span class="number-chip">📉 保険 月4万円削減</span>
+      <span class="number-chip">📈 NISA 月8万円 開始</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">動画資料がとても見やすく、生涯使えるノートは本当に助かりました。受講後はじめて適正価格だったと確信しました。またいつかお会いしたいです。</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card" data-cat="nisa hoken" style="animation-delay:0.4s">
+    <div class="card-header">
+      <span class="card-label">VOICE 09</span>
+      <span class="card-result-badge">心とお金が繋がった</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">節約への強迫観念があり、現実から目を背けがちだった。本を読んでも投資知識が曖昧なままだった。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">無駄な物欲が減り、大事なことへの支出を喜べるように。お金への罪悪感も解消。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">📈 NISA 月3,000円 → 月2万円</span>
+      <span class="number-chip">📉 保険 月2万円削減予定</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">LINE相談・直接面談・6ヶ月間のサポートが心強かったです。心とお金が繋がって、自分の人生を自分で選べる感覚になりました。受講料以上の価値でした。</p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card" data-cat="nisa hoken kakei" style="animation-delay:0.45s">
+    <div class="card-header">
+      <span class="card-label">VOICE 10</span>
+      <span class="card-result-badge">10年来の悩みが動き出した</span>
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-block before">
+        <div class="ba-label">▼ 受講前の悩み</div>
+        <p class="ba-text">10年間「このままでいいのか」と思い続けながら、なかなか着手できずにいた。</p>
+      </div>
+      <div class="ba-block after">
+        <div class="ba-label">▲ 受講後の変化</div>
+        <p class="ba-text">支出のたびに優先順位を考え、納得した選択ができるようになった。</p>
+      </div>
+    </div>
+    <div class="numbers-wrap">
+      <span class="number-chip">🏦 支出の優先順位が明確に</span>
+      <span class="number-chip">✅ NISA 口座開設・スタート</span>
+      <span class="number-chip">✅ お付き合い保険を全解約</span>
+    </div>
+    <div class="voice-wrap">
+      <p class="voice-quote">一括払いで最初は高く感じましたが、受講してみて受講料以上の価値があると確信しました。10年間動けなかった私が、やっと動き出せました。</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>🌱 <strong>FUN LIFE!! money school</strong></p>
+  <p style="margin-top:6px">お金の不安をなくして、自分らしい人生を ❤️</p>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tag = btn.dataset.tag;
+    document.querySelectorAll('.card').forEach((card, i) => {
+      const cats = card.dataset.cat || '';
+      const show = tag === 'all' || cats.includes(tag);
+      card.style.display = show ? '' : 'none';
+      if (show) card.style.animationDelay = `${i * 0.04}s`;
+    });
+  });
+});
+</script>
+
+</body>
+</html>
