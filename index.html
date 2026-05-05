@@ -163,96 +163,137 @@
 
     /* ===== CARDS GRID ===== */
     .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 20px 14px 56px;
-      max-width: 760px;
+      max-width: 680px;
       margin: 0 auto;
-    }
-
-    @media (min-width: 600px) {
-      .grid { grid-template-columns: 1fr 1fr; }
+      padding: 12px 14px 56px;
     }
 
     /* ===== CARD ===== */
     .card {
       background: var(--white);
-      border-radius: 14px;
-      padding: 20px 18px 18px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-      border: 1px solid #F0F0F0;
-      position: relative;
-      transition: transform 0.18s, box-shadow 0.18s;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
       animation: fadeUp 0.4s ease both;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 24px rgba(74,158,124,0.13);
-    }
-
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .card-quote-mark {
-      font-size: 48px;
-      color: var(--mint-light);
-      line-height: 0.6;
-      margin-bottom: 10px;
-      font-family: Georgia, serif;
-      display: block;
+    .card-header {
+      background: linear-gradient(135deg, var(--mint-dark), var(--mint));
+      padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between;
     }
 
-    .card-text {
-      font-size: 13.5px;
-      line-height: 1.85;
-      color: var(--text);
-      white-space: pre-line;
+    .card-label {
+      font-size: 11px; font-weight: 700;
+      color: rgba(255,255,255,0.75); letter-spacing: 0.08em;
     }
 
-    .card-footer {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .card-result-badge {
+      background: rgba(255,255,255,0.22); color: #fff;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 10px;
     }
 
-    .card-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--mint-dark);
+    .voice-wrap { padding: 16px 18px 18px; }
+
+    .voice-quote {
+      font-size: 13.5px; line-height: 1.85; color: var(--text);
+      white-space: pre-line; position: relative; padding-left: 16px;
     }
 
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .voice-quote::before {
+      content: '"'; position: absolute; left: 0; top: -4px;
+      font-size: 32px; color: var(--mint-light);
+      font-family: Georgia, serif; line-height: 1;
     }
 
-    .card-stars {
-      display: flex;
-      gap: 1px;
+    /* ===== PROFILE ===== */
+    .profile-section {
+      background: var(--white);
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-inner {
+      max-width: 480px; margin: 0 auto;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .profile-photo {
+      width: 80px; height: 80px; border-radius: 50%;
+      object-fit: cover; object-position: center top;
+      border: 3px solid var(--mint-mid);
+      flex-shrink: 0;
+    }
+    .profile-title {
+      font-size: 11px; color: var(--mint-dark);
+      font-weight: 700; letter-spacing: 0.06em; margin-bottom: 4px;
+    }
+    .profile-name {
+      font-size: 18px; font-weight: 900; color: var(--text);
+      margin-bottom: 6px;
+    }
+    .profile-desc {
+      font-size: 12.5px; line-height: 1.75; color: var(--text-mid);
     }
 
-    .star { font-size: 12px; color: #DDD; }
-    .star.on { color: var(--gold); }
-
-    .card-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 10px;
+    /* ===== SCHEDULE ===== */
+    .schedule-section {
+      background: var(--mint-light);
+      border-top: 1px solid var(--mint-mid);
+      border-bottom: 1px solid var(--mint-mid);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .schedule-title {
+      font-size: 13px; font-weight: 700; color: var(--mint-dark);
+      letter-spacing: 0.06em; margin-bottom: 12px;
+    }
+    .schedule-notice {
+      display: inline-block;
+      background: var(--white);
+      border: 2px solid var(--mint);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px; font-weight: 700; color: var(--text);
+      margin-bottom: 16px; line-height: 1.5;
+    }
+    .schedule-notice em {
+      font-style: normal; color: var(--mint-dark);
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--mint-dark);
+      color: #fff;
+      font-size: 15px; font-weight: 700;
+      padding: 14px 32px; border-radius: 50px;
       letter-spacing: 0.04em;
+      box-shadow: 0 4px 16px rgba(74,158,124,0.35);
+    }
+    .cta-notice {
+      font-size: 11px; color: var(--text-light); margin-top: 10px;
     }
 
-    .tag-nisa      { background: #EEF4FF; color: #4A72C9; }
-    .tag-hoken     { background: #FFF0F5; color: #C95A8A; }
-    .tag-furusato  { background: var(--gold-light); color: #9A7030; }
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      background: linear-gradient(145deg, #4A9E7C 0%, #6BBF9A 100%);
+      padding: 40px 24px 48px;
+      text-align: center;
+    }
+    .final-cta-title {
+      font-size: 16px; font-weight: 700; color: #fff;
+      margin-bottom: 20px; line-height: 1.6;
+    }
+    .final-cta .cta-btn {
+      background: #fff; color: var(--mint-dark);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .final-cta .cta-notice { color: rgba(255,255,255,0.75); }
 
     /* ===== NO RESULTS ===== */
     .no-results {
@@ -287,6 +328,29 @@
   </p>
 </div>
 
+<!-- PROFILE -->
+<div class="profile-section">
+  <div class="profile-inner">
+    <img src="icon.png" alt="あおば" class="profile-photo">
+    <div>
+      <div class="profile-title">FP歴18年・元銀行員</div>
+      <div class="profile-name">あおば</div>
+      <p class="profile-desc">銀行員としての現場経験をもとに、お金の不安をなくして自分らしい人生を送るためのマネーコーチングを行っています。🌱</p>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="schedule-section">
+  <div class="schedule-title">📅 次回の勉強会</div>
+  <div class="schedule-notice">
+    <em>5/15（金）</em>公式LINEから<br>勉強会お申し込み開始
+  </div>
+  <br>
+  <a href="https://utage-system.com/line/open/ikUq9ICzaU5V" class="cta-btn">📩 LINEで申し込み情報を受け取る</a>
+  <p class="cta-notice">※申し込み開始はLINEからご案内します</p>
+</div>
+
 <!-- STATS -->
 <div class="stats">
   <div class="stat">
@@ -310,6 +374,13 @@
 <!-- CARDS -->
 <div class="grid" id="grid"></div>
 
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p class="final-cta-title">勉強会でお待ちしています 🌱<br>まずはLINEに登録してね❤️</p>
+  <a href="https://utage-system.com/line/open/ikUq9ICzaU5V" class="cta-btn">📩 LINEに登録する</a>
+  <p class="cta-notice">※5/15（金）から勉強会お申し込み受付開始</p>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <p>🌱 <strong>あおばのマネーコーチング</strong></p>
@@ -318,112 +389,25 @@
 
 <script>
 const VOICES = [
-  {
-    name: 'ゆっこさん',
-    tag: 'hoken',
-    stars: 5,
-    text: 'これまでお金のことをどう相談して良いのか、誰に相談して良いのか、何から手をつけて良いのかわからず、時間はどんどん過ぎていくし日々不安でした。\n\nあおばさんを紹介してもらえて、まだ何も始まってないけど、ちょっと遅いかもしれないけど、どこかホッとしたんです。相談できるってこんなにありがたい事はない。',
-  },
-  {
-    name: '由希子さん',
-    tag: 'nisa',
-    stars: 5,
-    text: 'あおばさんの勉強会は、質問するのが怖くなるようなプレッシャーがない。これは本当に本当にありがたいです。\n\n私でも出来るかもと前向きになれる勉強会でした。次の勉強会も楽しみにしています。',
-  },
-  {
-    name: 'かなやさん',
-    tag: 'nisa',
-    stars: 5,
-    text: 'NISAもふるさと納税も「なんかよくわからないけど今自由に動かせるお金ないしやらなくていいや〜」と思って何もしてこなかったのですが、今日の講座で娘にきちんとお金を用意してあげなきゃと考え直せました。\n\n帰宅して早速、楽天証券でNISAはじめました！',
-  },
-  {
-    name: 'ゆいさん',
-    tag: 'nisa',
-    stars: 5,
-    text: 'NISAってよく聞くし始めた方がいいってよく見かけますが、仕組みがわかってなくて、損するのも怖くて動けないでいました。\n\nあおばさんの説明で楽天証券に登録までさせてもらえて、やっと動き出すことができました！まだ審査待ちですがやってみたいと思います。',
-  },
-  {
-    name: 'みきさん',
-    tag: 'nisa',
-    stars: 5,
-    text: 'NISAの講座、いくつか行ったことがありましたが、1番わかりやすかったです。\n\n自分の老後のために積み立て始めました！ほったらかし！長期運用！35年後増えてるの楽しみです！',
-  },
-  {
-    name: '祐子さん',
-    tag: 'nisa',
-    stars: 5,
-    text: '今まで不安すぎて口座開設できなかったのに、一緒に開設まで手伝っていただけて、今日はとても大きな一歩が踏み出せた気がします。\n\n知識を出し惜しみせず、質問に対してスライドをわざわざ出して説明してくださったのもとても嬉しかったです。',
-  },
-  {
-    name: 'れいなさん',
-    tag: 'nisa',
-    stars: 5,
-    text: '自分ではわからなかったこと、また他の方の質問から気づけたことなど、わかりやすくお話してくださり、ひとつずつ解決することができました！\n\nまずははじめの一歩をふみだせそうです！本当にありがとうございました！',
-  },
-  {
-    name: 'うめちゃんさん',
-    tag: 'hoken',
-    stars: 5,
-    text: '漠然としたお金の不安があり参加しましたが、まず何をすべきなのか、何のために必要なのか、逆にそこまでお金をかけなくてもいい内容まで、わかりやすく説明してもらえたので前向きに考えられるようになりました。\n\n早速、夫と保険の見直しやNISAのことなど話し合うきっかけになりました！',
-  },
-  {
-    name: 'つぐみさん',
-    tag: 'hoken',
-    stars: 5,
-    text: '全て分かりやすく、丁寧な説明でした！また何回でも聞きたいと思えました！\n\n保険の裏側、ホンネが聞けたと思います！また講座に参加したいです！',
-  },
-  {
-    name: '田舎の嫁子さん',
-    tag: 'hoken',
-    stars: 5,
-    text: 'わかりやすくて良かったです。大手生命保険会社の餌食にど真ん中にいて、途中胃が痛くなりました（笑）\n\n明日、ほけんの窓口に行ってきます。早速行動して、自分たちの大事な稼ぎを守りたいと思いました。',
-  },
-  {
-    name: '真衣さん',
-    tag: 'hoken',
-    stars: 5,
-    text: '子連れにもかかわらずセミナー参加させていただきありがとうございました！背中を押してもらえて、本当に参加して良かったです！\n\nもっともっと質問攻めにしたかったです（笑）またセミナー参加させていただきたいと思ってます！',
-  },
-  {
-    name: 'みきてぃさん',
-    tag: 'hoken',
-    stars: 5,
-    text: 'あおばさんの話しやすい雰囲気と、サバサバしている感じが大好きで以前からインスタを拝見していました。\n\nかなりスピード感がありましたが、なんとかついていった感じです💦またインスタライブも拝聴したいと思っています！',
-  },
-  {
-    name: 'ななこさん',
-    tag: 'hoken',
-    stars: 5,
-    text: '子育てが始まってから、なんとなく過ごしてきた毎日で、「えっ、大丈夫かな」と気づくきっかけになりました。\n\n来てよかったですし、今日来ただけでも一歩踏み出せた気がしています。',
-  },
-  {
-    name: '京子さん',
-    tag: 'hoken',
-    stars: 5,
-    text: '最初はお金のことを考えることから逃げていたのですが、あおばさんのお茶会などでお話を聴く機会を重ねていって、だんだんと怖がらずにフラットな気持ちで考えられるようになってきました。\n\nまずここをこうしよう、それからこうしていこう…と1つずつやるべきことがわかって、とてもありがたいです。',
-  },
-  {
-    name: 'かなこさん',
-    tag: 'furusato',
-    stars: 5,
-    text: 'ふるさと納税について聞きたいと思っていたことはもちろん、さらにプラスαなお話まで聞くことができて、とても有意義な時間でした。\n\nシミュレーションをして、ふるさと納税選びを楽しみたいと思いました！',
-  },
-  {
-    name: '圭子さん',
-    tag: 'furusato',
-    stars: 5,
-    text: '確定申告をしなければいけないと思っていましたが、そうではなくワンストップ特例のことも知れて、ふるさと納税は絶対やった方が良いと思いました！\n\n美味しいランチをいただきながら、みなさんの情報を色々と聞けて、自分の世界が広がった良い時間でした。',
-  },
+  { tag: 'hoken',    result: '保険見直しへの一歩',        text: 'これまでお金のことをどう相談して良いのか、誰に相談して良いのか、何から手をつけて良いのかわからず、時間はどんどん過ぎていくし日々不安でした。\n\nあおばさんを紹介してもらえて、まだ何も始まってないけど、ちょっと遅いかもしれないけど、どこかホッとしたんです。相談できるってこんなにありがたい事はない。' },
+  { tag: 'nisa',     result: 'NISA　前向きな一歩',        text: 'あおばさんの勉強会は、質問するのが怖くなるようなプレッシャーがない。これは本当に本当にありがたいです。\n\n私でも出来るかもと前向きになれる勉強会でした。次の勉強会も楽しみにしています。' },
+  { tag: 'nisa',     result: 'NISA口座　即日開設！',      text: 'NISAもふるさと納税も「なんかよくわからないけど今自由に動かせるお金ないしやらなくていいや〜」と思って何もしてこなかったのですが、今日の講座で娘にきちんとお金を用意してあげなきゃと考え直せました。\n\n帰宅して早速、楽天証券でNISAはじめました！' },
+  { tag: 'nisa',     result: 'NISA　やっと動き出した！',  text: 'NISAってよく聞くし始めた方がいいってよく見かけますが、仕組みがわかってなくて、損するのも怖くて動けないでいました。\n\nあおばさんの説明で楽天証券に登録までさせてもらえて、やっと動き出すことができました！まだ審査待ちですがやってみたいと思います。' },
+  { tag: 'nisa',     result: 'NISA積立　スタート！',      text: 'NISAの講座、いくつか行ったことがありましたが、1番わかりやすかったです。\n\n自分の老後のために積み立て始めました！ほったらかし！長期運用！35年後増えてるの楽しみです！' },
+  { tag: 'nisa',     result: 'NISA口座　一緒に開設',      text: '今まで不安すぎて口座開設できなかったのに、一緒に開設まで手伝っていただけて、今日はとても大きな一歩が踏み出せた気がします。\n\n知識を出し惜しみせず、質問に対してスライドをわざわざ出して説明してくださったのもとても嬉しかったです。' },
+  { tag: 'nisa',     result: 'はじめの一歩　踏み出せた',  text: '自分ではわからなかったこと、また他の方の質問から気づけたことなど、わかりやすくお話してくださり、ひとつずつ解決することができました！\n\nまずははじめの一歩をふみだせそうです！本当にありがとうございました！' },
+  { tag: 'hoken',    result: '夫婦で保険見直しへ',        text: '漠然としたお金の不安があり参加しましたが、まず何をすべきなのか、何のために必要なのか、逆にそこまでお金をかけなくてもいい内容まで、わかりやすく説明してもらえたので前向きに考えられるようになりました。\n\n早速、夫と保険の見直しやNISAのことなど話し合うきっかけになりました！' },
+  { tag: 'hoken',    result: '保険の本音　はじめて聞けた', text: '全て分かりやすく、丁寧な説明でした！また何回でも聞きたいと思えました！\n\n保険の裏側、ホンネが聞けたと思います！また講座に参加したいです！' },
+  { tag: 'hoken',    result: '翌日すぐに保険窓口へ！',    text: 'わかりやすくて良かったです。大手生命保険会社の餌食にど真ん中にいて、途中胃が痛くなりました（笑）\n\n明日、ほけんの窓口に行ってきます。早速行動して、自分たちの大事な稼ぎを守りたいと思いました。' },
+  { tag: 'hoken',    result: '背中を押してもらえた',      text: '子連れにもかかわらずセミナー参加させていただきありがとうございました！背中を押してもらえて、本当に参加して良かったです！\n\nもっともっと質問攻めにしたかったです（笑）またセミナー参加させていただきたいと思ってます！' },
+  { tag: 'hoken',    result: '話しやすい雰囲気で学べた',  text: 'あおばさんの話しやすい雰囲気と、サバサバしている感じが大好きで以前からインスタを拝見していました。\n\nかなりスピード感がありましたが、なんとかついていった感じです💦またインスタライブも拝聴したいと思っています！' },
+  { tag: 'hoken',    result: 'お金と向き合うきっかけに',  text: '子育てが始まってから、なんとなく過ごしてきた毎日で、「えっ、大丈夫かな」と気づくきっかけになりました。\n\n来てよかったですし、今日来ただけでも一歩踏み出せた気がしています。' },
+  { tag: 'hoken',    result: 'フラットな気持ちで考えられるように', text: '最初はお金のことを考えることから逃げていたのですが、あおばさんのお茶会などでお話を聴く機会を重ねていって、だんだんと怖がらずにフラットな気持ちで考えられるようになってきました。\n\nまずここをこうしよう、それからこうしていこう…と1つずつやるべきことがわかって、とてもありがたいです。' },
+  { tag: 'furusato', result: 'ふるさと納税　楽しくなった', text: 'ふるさと納税について聞きたいと思っていたことはもちろん、さらにプラスαなお話まで聞くことができて、とても有意義な時間でした。\n\nシミュレーションをして、ふるさと納税選びを楽しみたいと思いました！' },
+  { tag: 'furusato', result: 'ワンストップ特例　はじめて知った', text: '確定申告をしなければいけないと思っていましたが、そうではなくワンストップ特例のことも知れて、ふるさと納税は絶対やった方が良いと思いました！\n\n美味しいランチをいただきながら、みなさんの情報を色々と聞けて、自分の世界が広がった良い時間でした。' },
 ];
 
-const tagLabel = { nisa: 'NISA', hoken: '保険', furusato: 'ふるさと納税' };
-const tagClass = { nisa: 'tag-nisa', hoken: 'tag-hoken', furusato: 'tag-furusato' };
-
-function stars(n) {
-  return Array.from({length: 5}, (_, i) =>
-    `<span class="star ${i < n ? 'on' : ''}">★</span>`
-  ).join('');
-}
+const tagLabel = { nisa: '💹 NISA', hoken: '🛡️ 保険', furusato: '🎁 ふるさと納税' };
 
 function escHtml(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -440,13 +424,12 @@ function render(filter) {
 
   grid.innerHTML = filtered.map((v, i) => `
     <div class="card" style="animation-delay:${i * 0.04}s">
-      <span class="card-quote-mark">"</span>
-      <p class="card-text">${escHtml(v.text)}</p>
-      <div class="card-footer">
-        <div class="card-meta">
-          <div class="card-stars">${stars(v.stars)}</div>
-          <span class="card-tag ${tagClass[v.tag]}">${tagLabel[v.tag]}</span>
-        </div>
+      <div class="card-header">
+        <span class="card-label">VOICE ${String(i + 1).padStart(2, '0')}</span>
+        <span class="card-result-badge">${escHtml(v.result)}</span>
+      </div>
+      <div class="voice-wrap">
+        <p class="voice-quote">${escHtml(v.text)}</p>
       </div>
     </div>
   `).join('');
